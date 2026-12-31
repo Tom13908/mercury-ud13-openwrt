@@ -1,0 +1,11 @@
+#!/bin/sh
+# Auto eject MediaTek CD-ROM mode (0e8d:2870) into Wi-Fi mode (2c4e:0103)
+[ "$ACTION" = "add" ] || exit 0
+[ -n "$DEVPATH" ] && [ -f "/sys$DEVPATH/idVendor" ] || exit 0
+[ "$(cat /sys$DEVPATH/idVendor)" = "0e8d" ] || exit 0
+[ "$(cat /sys$DEVPATH/idProduct)" = "2870" ] || exit 0
+(
+    sleep 3
+    [ -x /usr/sbin/mt7612-eject ] && /usr/sbin/mt7612-eject >/dev/null 2>&1
+) >/dev/null 2>&1 &
+exit 0
